@@ -3,24 +3,24 @@ package dto
 import (
 	"time"
 
+	"github.com/example/cms-backend/services"
 	"github.com/google/uuid"
-	"github.com/syetalabs/CMS-Backend/services"
 )
 
 // ── Collision check ───────────────────────────────────────────────────────────
 
 type CheckCollisionRequest struct {
-	ClassroomID       uuid.UUID `json:"classroom_id" validate:"required"`
-	DayOfWeek         int       `json:"day_of_week"`          // 0-6, used for schedule checks
-	SessionDate       *string   `json:"session_date"`         // YYYY-MM-DD, used for session checks
-	StartTime         string    `json:"start_time" validate:"required"`
-	EndTime           string    `json:"end_time" validate:"required"`
+	ClassroomID       uuid.UUID  `json:"classroom_id" validate:"required"`
+	DayOfWeek         int        `json:"day_of_week"`  // 0-6, used for schedule checks
+	SessionDate       *string    `json:"session_date"` // YYYY-MM-DD, used for session checks
+	StartTime         string     `json:"start_time" validate:"required"`
+	EndTime           string     `json:"end_time" validate:"required"`
 	ExcludeScheduleID *uuid.UUID `json:"exclude_schedule_id"` // for schedule update checks
 	ExcludeSessionID  *uuid.UUID `json:"exclude_session_id"`  // for session update checks
 }
 
 type CollisionResult struct {
-	HasConflict bool                     `json:"has_conflict"`
+	HasConflict bool                      `json:"has_conflict"`
 	Conflicts   []services.ConflictDetail `json:"conflicts"`
 }
 
@@ -52,9 +52,9 @@ type RoomChangeRequest struct {
 // ── Override history response ─────────────────────────────────────────────────
 
 type OverrideResponse struct {
-	ID        uuid.UUID  `json:"id"`
-	SessionID uuid.UUID  `json:"session_id"`
-	Type      string     `json:"type"`
+	ID        uuid.UUID `json:"id"`
+	SessionID uuid.UUID `json:"session_id"`
+	Type      string    `json:"type"`
 
 	OldDate      *time.Time `json:"old_date,omitempty"`
 	NewDate      *time.Time `json:"new_date,omitempty"`

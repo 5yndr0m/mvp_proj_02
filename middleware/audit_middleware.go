@@ -5,10 +5,10 @@ import (
 	"log"
 	"strings"
 
+	"github.com/example/cms-backend/database"
+	"github.com/example/cms-backend/models"
 	"github.com/gofiber/fiber/v3"
 	"github.com/google/uuid"
-	"github.com/syetalabs/CMS-Backend/database"
-	"github.com/syetalabs/CMS-Backend/models"
 )
 
 // routeAuditMap maps "METHOD /path/pattern" to an audit action type and the table it affects.
@@ -28,51 +28,51 @@ var routeAuditMap = map[string]struct {
 	"DELETE /api/admin/users/:id":       {models.AuditUserDeleted, "users"},
 
 	// Students
-	"POST /api/students":                               {models.AuditStudentAdmission, "students"},
-	"PUT /api/students/:id":                            {models.AuditStudentUpdated, "students"},
-	"PATCH /api/students/:id/admission-fee":            {models.AuditStudentUpdated, "students"},
+	"POST /api/students":                                {models.AuditStudentAdmission, "students"},
+	"PUT /api/students/:id":                             {models.AuditStudentUpdated, "students"},
+	"PATCH /api/students/:id/admission-fee":             {models.AuditStudentUpdated, "students"},
 	"PATCH /api/students/:id/communication-preferences": {models.AuditStudentUpdated, "students"},
 
 	// Teachers
-	"POST /api/teachers":            {models.AuditTeacherAdded, "teachers"},
-	"PUT /api/teachers/:id":         {models.AuditTeacherUpdated, "teachers"},
+	"POST /api/teachers":             {models.AuditTeacherAdded, "teachers"},
+	"PUT /api/teachers/:id":          {models.AuditTeacherUpdated, "teachers"},
 	"PUT /api/teachers/:id/subjects": {models.AuditTeacherUpdated, "teachers"},
 	"PATCH /api/teachers/:id/toggle": {models.AuditTeacherToggled, "teachers"},
 
 	// Subjects
-	"POST /api/subjects":             {models.AuditSubjectAdded, "subjects"},
+	"POST /api/subjects":              {models.AuditSubjectAdded, "subjects"},
 	"PATCH /api/subjects/:id/archive": {models.AuditSubjectArchived, "subjects"},
 	"PATCH /api/subjects/:id/restore": {models.AuditSubjectRestored, "subjects"},
 	"DELETE /api/subjects/:id/force":  {models.AuditSubjectDeleted, "subjects"},
 
 	// Classrooms
-	"POST /api/classrooms":            {models.AuditClassroomAdded, "classrooms"},
-	"PUT /api/classrooms/:id":         {models.AuditClassroomUpdated, "classrooms"},
+	"POST /api/classrooms":             {models.AuditClassroomAdded, "classrooms"},
+	"PUT /api/classrooms/:id":          {models.AuditClassroomUpdated, "classrooms"},
 	"PATCH /api/classrooms/:id/usable": {models.AuditClassroomUpdated, "classrooms"},
 
 	// Classes
-	"POST /api/classes":            {models.AuditClassAdded, "classes"},
-	"PUT /api/classes/:id":         {models.AuditClassUpdated, "classes"},
+	"POST /api/classes":             {models.AuditClassAdded, "classes"},
+	"PUT /api/classes/:id":          {models.AuditClassUpdated, "classes"},
 	"PATCH /api/classes/:id/status": {models.AuditClassUpdated, "classes"},
 
 	// Schedules
-	"POST /api/schedules":      {models.AuditScheduleCreated, "class_schedules"},
-	"PUT /api/schedules/:id":   {models.AuditScheduleUpdated, "class_schedules"},
+	"POST /api/schedules":       {models.AuditScheduleCreated, "class_schedules"},
+	"PUT /api/schedules/:id":    {models.AuditScheduleUpdated, "class_schedules"},
 	"DELETE /api/schedules/:id": {models.AuditScheduleDeleted, "class_schedules"},
 
 	// Sessions
-	"POST /api/sessions":             {models.AuditSessionCreated, "class_sessions"},
-	"POST /api/sessions/generate":    {models.AuditSessionsGenerated, "class_sessions"},
-	"PATCH /api/sessions/:id/start":  {models.AuditSessionStarted, "class_sessions"},
-	"PATCH /api/sessions/:id/end":    {models.AuditSessionEnded, "class_sessions"},
+	"POST /api/sessions":              {models.AuditSessionCreated, "class_sessions"},
+	"POST /api/sessions/generate":     {models.AuditSessionsGenerated, "class_sessions"},
+	"PATCH /api/sessions/:id/start":   {models.AuditSessionStarted, "class_sessions"},
+	"PATCH /api/sessions/:id/end":     {models.AuditSessionEnded, "class_sessions"},
 	"DELETE /api/sessions/:id/cancel": {models.AuditSessionCancelled, "class_sessions"},
 
 	// Enrollments
-	"POST /api/enrollments":               {models.AuditEnrollmentCreated, "enrollments"},
-	"PATCH /api/enrollments/:id/drop":      {models.AuditEnrollmentDropped, "enrollments"},
+	"POST /api/enrollments":                 {models.AuditEnrollmentCreated, "enrollments"},
+	"PATCH /api/enrollments/:id/drop":       {models.AuditEnrollmentDropped, "enrollments"},
 	"PATCH /api/enrollments/:id/reactivate": {models.AuditEnrollmentUpdated, "enrollments"},
-	"PATCH /api/enrollments/:id/complete":  {models.AuditEnrollmentCompleted, "enrollments"},
-	"PATCH /api/enrollments/bulk/complete": {models.AuditEnrollmentCompleted, "enrollments"},
+	"PATCH /api/enrollments/:id/complete":   {models.AuditEnrollmentCompleted, "enrollments"},
+	"PATCH /api/enrollments/bulk/complete":  {models.AuditEnrollmentCompleted, "enrollments"},
 
 	// Attendance
 	"POST /api/attendance":      {models.AuditAttendanceMarked, "attendances"},
@@ -83,20 +83,20 @@ var routeAuditMap = map[string]struct {
 	"POST /api/draft-students/:id/reject":  {models.AuditDraftRejected, "draft_students"},
 
 	// Financial Records
-	"POST /api/student-payments":      {models.AuditPaymentRecorded, "student_payment_records"},
-	"PUT /api/student-payments/:id":   {models.AuditPaymentRecorded, "student_payment_records"},
+	"POST /api/student-payments":       {models.AuditPaymentRecorded, "student_payment_records"},
+	"PUT /api/student-payments/:id":    {models.AuditPaymentRecorded, "student_payment_records"},
 	"DELETE /api/student-payments/:id": {models.AuditPaymentDeleted, "student_payment_records"},
 
-	"POST /api/teacher-payouts":      {models.AuditPayoutProcessed, "teacher_payout_records"},
-	"PUT /api/teacher-payouts/:id":   {models.AuditPayoutProcessed, "teacher_payout_records"},
+	"POST /api/teacher-payouts":       {models.AuditPayoutProcessed, "teacher_payout_records"},
+	"PUT /api/teacher-payouts/:id":    {models.AuditPayoutProcessed, "teacher_payout_records"},
 	"DELETE /api/teacher-payouts/:id": {models.AuditPayoutDeleted, "teacher_payout_records"},
 
-	"POST /api/staff-commissions":      {models.AuditPayoutProcessed, "staff_commission_records"},
-	"PUT /api/staff-commissions/:id":   {models.AuditPayoutProcessed, "staff_commission_records"},
+	"POST /api/staff-commissions":       {models.AuditPayoutProcessed, "staff_commission_records"},
+	"PUT /api/staff-commissions/:id":    {models.AuditPayoutProcessed, "staff_commission_records"},
 	"DELETE /api/staff-commissions/:id": {models.AuditPayoutDeleted, "staff_commission_records"},
 
-	"POST /api/expense-records":      {models.AuditExpenseAdded, "expense_records"},
-	"PUT /api/expense-records/:id":   {models.AuditExpenseUpdated, "expense_records"},
+	"POST /api/expense-records":       {models.AuditExpenseAdded, "expense_records"},
+	"PUT /api/expense-records/:id":    {models.AuditExpenseUpdated, "expense_records"},
 	"DELETE /api/expense-records/:id": {models.AuditExpenseDeleted, "expense_records"},
 }
 

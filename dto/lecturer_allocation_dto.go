@@ -36,22 +36,22 @@ type AllocationResponse struct {
 
 // LecturerHoursEntry is one row in the hours breakdown response.
 type LecturerHoursEntry struct {
-	SubjectID    uuid.UUID `json:"subject_id"`
-	SubjectName  string    `json:"subject_name"`
-	Allocated    float64   `json:"allocated"`
-	Conducted    float64   `json:"conducted"`
-	Remaining    float64   `json:"remaining"`
-	PercentDone  float64   `json:"percent_done"`
+	SubjectID   uuid.UUID `json:"subject_id"`
+	SubjectName string    `json:"subject_name"`
+	Allocated   float64   `json:"allocated"`
+	Conducted   float64   `json:"conducted"`
+	Remaining   float64   `json:"remaining"`
+	PercentDone float64   `json:"percent_done"`
 }
 
 type LecturerHoursResponse struct {
-	TeacherID    uuid.UUID            `json:"teacher_id"`
-	TeacherName  string               `json:"teacher_name"`
-	SemesterID   *uuid.UUID           `json:"semester_id,omitempty"`
-	SemesterName string               `json:"semester_name,omitempty"`
-	Subjects     []LecturerHoursEntry `json:"subjects"`
-	TotalAllocated float64            `json:"total_allocated"`
-	TotalConducted float64            `json:"total_conducted"`
+	TeacherID      uuid.UUID            `json:"teacher_id"`
+	TeacherName    string               `json:"teacher_name"`
+	SemesterID     *uuid.UUID           `json:"semester_id,omitempty"`
+	SemesterName   string               `json:"semester_name,omitempty"`
+	Subjects       []LecturerHoursEntry `json:"subjects"`
+	TotalAllocated float64              `json:"total_allocated"`
+	TotalConducted float64              `json:"total_conducted"`
 }
 
 // LecturerEffectivenessEntry is per-subject per-exam-type average.
@@ -66,7 +66,7 @@ type LecturerEffectivenessEntry struct {
 }
 
 type LecturerEffectivenessResponse struct {
-	TeacherID  uuid.UUID                    `json:"teacher_id"`
-	TeacherName string                      `json:"teacher_name"`
-	Results    []LecturerEffectivenessEntry `json:"results"`
+	TeacherID   uuid.UUID                    `json:"teacher_id"`
+	TeacherName string                       `json:"teacher_name"`
+	Results     []LecturerEffectivenessEntry `json:"results"`
 }

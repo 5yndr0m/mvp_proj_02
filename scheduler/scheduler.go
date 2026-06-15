@@ -5,7 +5,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/syetalabs/CMS-Backend/services"
+	"github.com/example/cms-backend/services"
 )
 
 // Scheduler handles background tasks for session automation

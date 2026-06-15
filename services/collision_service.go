@@ -4,19 +4,19 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/example/cms-backend/models"
 	"github.com/google/uuid"
-	"github.com/syetalabs/CMS-Backend/models"
 	"gorm.io/gorm"
 )
 
 // ConflictDetail describes a single detected scheduling conflict.
 type ConflictDetail struct {
-	Type        string    `json:"type"`         // DOUBLE_BOOKING | TEACHER_OVERLAP | ROOM_CONFLICT
-	Severity    string    `json:"severity"`     // HIGH | MEDIUM | LOW
+	Type        string    `json:"type"`     // DOUBLE_BOOKING | TEACHER_OVERLAP | ROOM_CONFLICT
+	Severity    string    `json:"severity"` // HIGH | MEDIUM | LOW
 	SessionID   uuid.UUID `json:"session_id"`
 	ClassName   string    `json:"class_name"`
-	Day         int       `json:"day"`          // used for schedule checks
-	Date        *string   `json:"date"`         // used for session checks (YYYY-MM-DD)
+	Day         int       `json:"day"`  // used for schedule checks
+	Date        *string   `json:"date"` // used for session checks (YYYY-MM-DD)
 	StartTime   string    `json:"start_time"`
 	EndTime     string    `json:"end_time"`
 	RoomName    string    `json:"room_name"`

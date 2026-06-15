@@ -3,10 +3,10 @@ package routes
 import (
 	"time"
 
+	"github.com/example/cms-backend/handlers"
+	"github.com/example/cms-backend/middleware"
 	"github.com/gofiber/fiber/v3"
 	"github.com/gofiber/fiber/v3/middleware/limiter"
-	"github.com/syetalabs/CMS-Backend/handlers"
-	"github.com/syetalabs/CMS-Backend/middleware"
 )
 
 func SetupRoutes(app *fiber.App) {
@@ -87,8 +87,8 @@ func SetupRoutes(app *fiber.App) {
 	// ── Classrooms ────────────────────────────────────────────────────────────
 	classrooms := protected.Group("/classrooms")
 	classrooms.Get("/", handlers.GetClassrooms)
-	classrooms.Get("/available", handlers.GetAvailableRooms)           // ?date=YYYY-MM-DD&start_time=HH:mm&end_time=HH:mm
-	classrooms.Get("/utilization", handlers.GetClassroomUtilization)   // ?from=YYYY-MM-DD&to=YYYY-MM-DD
+	classrooms.Get("/available", handlers.GetAvailableRooms)         // ?date=YYYY-MM-DD&start_time=HH:mm&end_time=HH:mm
+	classrooms.Get("/utilization", handlers.GetClassroomUtilization) // ?from=YYYY-MM-DD&to=YYYY-MM-DD
 	classrooms.Post("/", handlers.CreateClassroom)
 	classrooms.Put("/:id", handlers.UpdateClassroom)
 	classrooms.Patch("/:id/usable", handlers.ToggleClassroomUsability)
@@ -100,7 +100,7 @@ func SetupRoutes(app *fiber.App) {
 	classrooms.Delete("/:id/utilities/:utilityId", handlers.DeleteClassroomUtility)
 
 	// Classroom maintenance
-	classrooms.Get("/:id/maintenance", handlers.GetClassroomMaintenance)   // ?status=REPORTED|IN_PROGRESS|COMPLETED
+	classrooms.Get("/:id/maintenance", handlers.GetClassroomMaintenance) // ?status=REPORTED|IN_PROGRESS|COMPLETED
 	classrooms.Post("/:id/maintenance", handlers.CreateMaintenanceRecord)
 	classrooms.Patch("/:id/maintenance/:recordId/status", handlers.UpdateMaintenanceStatus)
 
@@ -140,9 +140,9 @@ func SetupRoutes(app *fiber.App) {
 	sessions.Patch("/:id/extend", handlers.ExtendSession)
 
 	// Phase 4 — Session QR tokens (projector / SESSION_QR method)
-	sessions.Post("/:id/qr-token", handlers.GenerateSessionQRToken)   // generate (or rotate) token
-	sessions.Get("/:id/qr-token", handlers.GetSessionQRToken)         // fetch active token
-	sessions.Delete("/:id/qr-token", handlers.RevokeSessionQRToken)   // revoke token
+	sessions.Post("/:id/qr-token", handlers.GenerateSessionQRToken) // generate (or rotate) token
+	sessions.Get("/:id/qr-token", handlers.GetSessionQRToken)       // fetch active token
+	sessions.Delete("/:id/qr-token", handlers.RevokeSessionQRToken) // revoke token
 
 	// ── Students ──────────────────────────────────────────────────────────────
 	students := protected.Group("/students")
@@ -186,38 +186,38 @@ func SetupRoutes(app *fiber.App) {
 
 	// ── Student Payment Records ───────────────────────────────────────
 	studentPayments := protected.Group("/student-payments")
-	studentPayments.Get("/", handlers.GetStudentPayments)                                    // List with filtering
-	studentPayments.Get("/:id", handlers.GetStudentPaymentByID)                              // Get single payment
-	studentPayments.Post("/", financialWriteLimiter, handlers.CreateStudentPayment)          // Create payment record
-	studentPayments.Put("/:id", financialWriteLimiter, handlers.UpdateStudentPayment)        // Update payment
-	studentPayments.Delete("/:id", financialWriteLimiter, handlers.DeleteStudentPayment)     // Delete payment
+	studentPayments.Get("/", handlers.GetStudentPayments)                                // List with filtering
+	studentPayments.Get("/:id", handlers.GetStudentPaymentByID)                          // Get single payment
+	studentPayments.Post("/", financialWriteLimiter, handlers.CreateStudentPayment)      // Create payment record
+	studentPayments.Put("/:id", financialWriteLimiter, handlers.UpdateStudentPayment)    // Update payment
+	studentPayments.Delete("/:id", financialWriteLimiter, handlers.DeleteStudentPayment) // Delete payment
 
 	// ── Teacher Payout Records ────────────────────────────────────────
 	teacherPayouts := protected.Group("/teacher-payouts")
-	teacherPayouts.Get("/", handlers.GetTeacherPayouts)                                          // List with filtering
-	teacherPayouts.Get("/:id", handlers.GetTeacherPayoutByID)                                    // Get single payout
-	teacherPayouts.Post("/", financialWriteLimiter, handlers.CreateTeacherPayout)                // Create payout record
-	teacherPayouts.Put("/:id", financialWriteLimiter, handlers.UpdateTeacherPayout)              // Update payout
-	teacherPayouts.Delete("/:id", financialWriteLimiter, handlers.DeleteTeacherPayout)           // Delete payout
-	teacherPayouts.Post("/calculate", handlers.CalculateTeacherPayout)                           // Calculate payout amount
+	teacherPayouts.Get("/", handlers.GetTeacherPayouts)                                // List with filtering
+	teacherPayouts.Get("/:id", handlers.GetTeacherPayoutByID)                          // Get single payout
+	teacherPayouts.Post("/", financialWriteLimiter, handlers.CreateTeacherPayout)      // Create payout record
+	teacherPayouts.Put("/:id", financialWriteLimiter, handlers.UpdateTeacherPayout)    // Update payout
+	teacherPayouts.Delete("/:id", financialWriteLimiter, handlers.DeleteTeacherPayout) // Delete payout
+	teacherPayouts.Post("/calculate", handlers.CalculateTeacherPayout)                 // Calculate payout amount
 
 	// ── Staff Commission Records ──────────────────────────────────────
 	staffCommissions := protected.Group("/staff-commissions")
-	staffCommissions.Get("/", handlers.GetStaffCommissions)                                          // List with filtering
-	staffCommissions.Get("/:id", handlers.GetStaffCommissionByID)                                    // Get single commission
-	staffCommissions.Post("/", financialWriteLimiter, handlers.CreateStaffCommission)                // Create commission record
-	staffCommissions.Put("/:id", financialWriteLimiter, handlers.UpdateStaffCommission)              // Update commission
-	staffCommissions.Delete("/:id", financialWriteLimiter, handlers.DeleteStaffCommission)           // Delete commission
-	staffCommissions.Post("/calculate", handlers.CalculateStaffCommission)                           // Calculate commission amount
+	staffCommissions.Get("/", handlers.GetStaffCommissions)                                // List with filtering
+	staffCommissions.Get("/:id", handlers.GetStaffCommissionByID)                          // Get single commission
+	staffCommissions.Post("/", financialWriteLimiter, handlers.CreateStaffCommission)      // Create commission record
+	staffCommissions.Put("/:id", financialWriteLimiter, handlers.UpdateStaffCommission)    // Update commission
+	staffCommissions.Delete("/:id", financialWriteLimiter, handlers.DeleteStaffCommission) // Delete commission
+	staffCommissions.Post("/calculate", handlers.CalculateStaffCommission)                 // Calculate commission amount
 
 	// ── Expense Records ───────────────────────────────────────────────
 	expenseRecords := protected.Group("/expense-records")
-	expenseRecords.Get("/", handlers.GetExpenseRecords)                                      // List with filtering
-	expenseRecords.Get("/:id", handlers.GetExpenseRecordByID)                                // Get single expense
-	expenseRecords.Post("/", financialWriteLimiter, handlers.CreateExpenseRecord)            // Create expense record
-	expenseRecords.Put("/:id", financialWriteLimiter, handlers.UpdateExpenseRecord)          // Update expense
-	expenseRecords.Delete("/:id", financialWriteLimiter, handlers.DeleteExpenseRecord)       // Delete expense
-	expenseRecords.Get("/categories", handlers.GetExpenseCategories)                         // Get available categories
+	expenseRecords.Get("/", handlers.GetExpenseRecords)                                // List with filtering
+	expenseRecords.Get("/:id", handlers.GetExpenseRecordByID)                          // Get single expense
+	expenseRecords.Post("/", financialWriteLimiter, handlers.CreateExpenseRecord)      // Create expense record
+	expenseRecords.Put("/:id", financialWriteLimiter, handlers.UpdateExpenseRecord)    // Update expense
+	expenseRecords.Delete("/:id", financialWriteLimiter, handlers.DeleteExpenseRecord) // Delete expense
+	expenseRecords.Get("/categories", handlers.GetExpenseCategories)                   // Get available categories
 
 	// ── Financial Overview (aggregate read-only) ─────────────────────
 	finance := protected.Group("/finance")
@@ -227,8 +227,8 @@ func SetupRoutes(app *fiber.App) {
 	// ── Email Communication ──────────────────────────────────────────
 	emails := protected.Group("/emails")
 	emails.Post("/payment-receipt", handlers.SendPaymentReceiptEmail)       // Send payment receipt to guardian
-	emails.Post("/enhanced-receipt", handlers.SendEnhancedReceiptEmail)    // Send styled HTML payment receipt
-	emails.Post("/welcome", handlers.SendWelcomeEmail)                     // Send welcome email to new student
+	emails.Post("/enhanced-receipt", handlers.SendEnhancedReceiptEmail)     // Send styled HTML payment receipt
+	emails.Post("/welcome", handlers.SendWelcomeEmail)                      // Send welcome email to new student
 	emails.Post("/class-cancellation", handlers.SendClassCancellationEmail) // Send class cancellation notice
 	emails.Post("/custom", handlers.SendCustomEmail)                        // Send custom email to recipients
 	emails.Get("/logs", handlers.GetEmailLogs)                              // Get email history with filtering
@@ -249,28 +249,28 @@ func SetupRoutes(app *fiber.App) {
 	// ── Draft Student Registration (Protected) ────────────────────────
 	// Protected endpoints for staff management
 	draftStudents := protected.Group("/draft-students")
-	draftStudents.Get("/", handlers.GetDraftStudents)       // List draft students with filtering
-	draftStudents.Get("/:id", handlers.GetDraftStudentByID) // Get single draft student
-	draftStudents.Post("/:id/approve", handlers.ApproveDraftStudent)      // Approve and create real student
-	draftStudents.Post("/:id/reject", handlers.RejectDraftStudent)        // Reject draft student
+	draftStudents.Get("/", handlers.GetDraftStudents)                // List draft students with filtering
+	draftStudents.Get("/:id", handlers.GetDraftStudentByID)          // Get single draft student
+	draftStudents.Post("/:id/approve", handlers.ApproveDraftStudent) // Approve and create real student
+	draftStudents.Post("/:id/reject", handlers.RejectDraftStudent)   // Reject draft student
 
 	// ── Phase 2: Semesters ────────────────────────────────────────────
 	semesters := protected.Group("/semesters")
-	semesters.Get("/", handlers.GetSemesters)                      // ?active=true to filter
-	semesters.Get("/active", handlers.GetActiveSemester)           // Currently active semester
+	semesters.Get("/", handlers.GetSemesters)            // ?active=true to filter
+	semesters.Get("/active", handlers.GetActiveSemester) // Currently active semester
 	semesters.Post("/", handlers.CreateSemester)
 	semesters.Put("/:id", handlers.UpdateSemester)
-	semesters.Get("/:id/schedule", handlers.GetSemesterSchedule)  // All schedules for this semester
+	semesters.Get("/:id/schedule", handlers.GetSemesterSchedule) // All schedules for this semester
 
 	// ── Phase 2: Scheduling engine ────────────────────────────────────
 	scheduling := protected.Group("/scheduling")
-	scheduling.Post("/check-collision", handlers.CheckCollision)    // Check for conflicts before committing
-	scheduling.Post("/room-change", handlers.RoomChange)            // Change room for a session
+	scheduling.Post("/check-collision", handlers.CheckCollision)     // Check for conflicts before committing
+	scheduling.Post("/room-change", handlers.RoomChange)             // Change room for a session
 	scheduling.Get("/override-history", handlers.GetOverrideHistory) // ?session_id=&class_id=&from=&to=
 
 	// ── Phase 2: Conflicts ────────────────────────────────────────────
 	conflicts := protected.Group("/conflicts")
-	conflicts.Get("/", handlers.GetConflicts)                      // ?status=&type=&from=&to=
+	conflicts.Get("/", handlers.GetConflicts) // ?status=&type=&from=&to=
 	conflicts.Patch("/:id/resolve", handlers.ResolveConflict)
 	conflicts.Patch("/:id/ignore", handlers.IgnoreConflict)
 
@@ -279,11 +279,11 @@ func SetupRoutes(app *fiber.App) {
 	protected.Get("/lecturers/:id/profile", handlers.GetLecturerProfile)
 
 	// Subject allocations per lecturer
-	protected.Get("/lecturers/:id/allocations", handlers.GetLecturerAllocations)  // ?semester_id=
+	protected.Get("/lecturers/:id/allocations", handlers.GetLecturerAllocations) // ?semester_id=
 	protected.Post("/lecturers/:id/allocations", handlers.CreateLecturerAllocation)
 
 	// Lecture hours tracking
-	protected.Get("/lecturers/:id/hours", handlers.GetLecturerHours)               // ?semester_id=
+	protected.Get("/lecturers/:id/hours", handlers.GetLecturerHours)                 // ?semester_id=
 	protected.Get("/lecturers/:id/effectiveness", handlers.GetLecturerEffectiveness) // ?semester_id=
 
 	// Curriculum items
@@ -302,15 +302,15 @@ func SetupRoutes(app *fiber.App) {
 
 	// ── Phase 5: Reports & Analytics ──────────────────────────────────────────
 	reports := protected.Group("/reports")
-	reports.Get("/attendance", handlers.GetAttendanceReport)                          // ?from=&to=&class_id=&student_id=&format=json|csv
-	reports.Get("/class-performance", handlers.GetClassPerformanceReport)            // ?semester_id=&subject_id=
-	reports.Get("/lecturer-summary", handlers.GetLecturerSummaryReport)              // ?semester_id=
+	reports.Get("/attendance", handlers.GetAttendanceReport)              // ?from=&to=&class_id=&student_id=&format=json|csv
+	reports.Get("/class-performance", handlers.GetClassPerformanceReport) // ?semester_id=&subject_id=
+	reports.Get("/lecturer-summary", handlers.GetLecturerSummaryReport)   // ?semester_id=
 	reports.Get("/student-progress/:studentId", handlers.GetStudentProgressReport)
 	reports.Get("/institute-summary", handlers.GetInstituteSummary)
 
 	// Student results
 	studentResults := protected.Group("/student-results")
-	studentResults.Get("/", handlers.GetStudentResults)                // ?student_id=&subject_id=&semester_id=&exam_type=
+	studentResults.Get("/", handlers.GetStudentResults) // ?student_id=&subject_id=&semester_id=&exam_type=
 	studentResults.Post("/", handlers.CreateStudentResult)
 	studentResults.Put("/:id", handlers.UpdateStudentResult)
 	studentResults.Delete("/:id", handlers.DeleteStudentResult)

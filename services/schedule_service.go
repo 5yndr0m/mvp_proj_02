@@ -3,9 +3,9 @@ package services
 import (
 	"time"
 
+	"github.com/example/cms-backend/database"
+	"github.com/example/cms-backend/models"
 	"github.com/google/uuid"
-	"github.com/syetalabs/CMS-Backend/database"
-	"github.com/syetalabs/CMS-Backend/models"
 )
 
 func CheckScheduleConflict(classID, classroomID, teacherID uuid.UUID, dayOfWeek int, startTime, endTime string) (string, bool) {

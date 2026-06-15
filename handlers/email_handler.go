@@ -6,12 +6,12 @@ import (
 	"sync"
 	"time"
 
+	"github.com/example/cms-backend/database"
+	"github.com/example/cms-backend/dto"
+	"github.com/example/cms-backend/models"
+	"github.com/example/cms-backend/services"
+	"github.com/example/cms-backend/utils"
 	"github.com/gofiber/fiber/v3"
-	"github.com/syetalabs/CMS-Backend/database"
-	"github.com/syetalabs/CMS-Backend/dto"
-	"github.com/syetalabs/CMS-Backend/models"
-	"github.com/syetalabs/CMS-Backend/services"
-	"github.com/syetalabs/CMS-Backend/utils"
 )
 
 var (
@@ -408,7 +408,7 @@ func TestEmailService(c fiber.Ctx) error {
 
 	// Create email log entry
 	emailLog := models.EmailLog{
-		RecipientEmail: "sdilanjana18@gmail.com",
+		RecipientEmail: "test-recipient@example.com",
 		RecipientType:  models.RecipientTypeSystem,
 		Subject:        "Email Service Test - CMS Academy",
 		Body:           "This is a test email to verify the email service is working correctly.",

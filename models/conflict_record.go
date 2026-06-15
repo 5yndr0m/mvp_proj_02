@@ -10,8 +10,8 @@ import (
 // Conflicts are created when a collision is force-accepted or detected by the system.
 type ConflictRecord struct {
 	ID       uuid.UUID `gorm:"type:uuid;default:gen_random_uuid();primaryKey" json:"id"`
-	Type     string    `gorm:"type:varchar(30);not null" json:"type"`     // DOUBLE_BOOKING | TEACHER_OVERLAP | ROOM_CONFLICT
-	Severity string    `gorm:"type:varchar(10);not null" json:"severity"` // HIGH | MEDIUM | LOW
+	Type     string    `gorm:"type:varchar(30);not null" json:"type"`                     // DOUBLE_BOOKING | TEACHER_OVERLAP | ROOM_CONFLICT
+	Severity string    `gorm:"type:varchar(10);not null" json:"severity"`                 // HIGH | MEDIUM | LOW
 	Status   string    `gorm:"type:varchar(10);not null;default:'PENDING'" json:"status"` // PENDING | RESOLVED | IGNORED
 
 	// The two conflicting sessions (SessionBID may be nil for single-session conflicts)
@@ -25,9 +25,9 @@ type ConflictRecord struct {
 
 	CreatedAt time.Time `json:"created_at"`
 
-	SessionA    *ClassSession `gorm:"foreignKey:SessionAID" json:"session_a,omitempty"`
-	SessionB    *ClassSession `gorm:"foreignKey:SessionBID" json:"session_b,omitempty"`
-	ResolvedByUser *User      `gorm:"foreignKey:ResolvedBy" json:"resolved_by_user,omitempty"`
+	SessionA       *ClassSession `gorm:"foreignKey:SessionAID" json:"session_a,omitempty"`
+	SessionB       *ClassSession `gorm:"foreignKey:SessionBID" json:"session_b,omitempty"`
+	ResolvedByUser *User         `gorm:"foreignKey:ResolvedBy" json:"resolved_by_user,omitempty"`
 }
 
 // Conflict type constants

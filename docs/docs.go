@@ -10,8 +10,8 @@ const docTemplate = `{
         "description": "{{escape .Description}}",
         "title": "{{.Title}}",
         "contact": {
-            "name": "International College of Business and Technology",
-            "email": "admin@nsapa.lk"
+            "name": "Example Academy",
+            "email": "admin@example.com"
         },
         "version": "{{.Version}}"
     },
@@ -5105,11 +5105,11 @@ const docTemplate = `{
 // SwaggerInfo holds exported Swagger Info so clients can modify it
 var SwaggerInfo = &swag.Spec{
 	Version:          "1.0",
-	Host:             "cms-backend-icni.onrender.com",
+	Host:             "api.example.com",
 	BasePath:         "/api",
 	Schemes:          []string{"http", "https"},
-	Title:            "International College of Business and Technology CMS API",
-	Description:      "Backend API for International College of Business and Technology Class Management System. Handles students, teachers, classes, schedules, attendance, invoicing and financial reporting.",
+	Title:            "Example Academy CMS API",
+	Description:      "Backend API for Example Academy Class Management System. Handles students, teachers, classes, schedules, attendance, invoicing and financial reporting.",
 	InfoInstanceName: "swagger",
 	SwaggerTemplate:  docTemplate,
 	LeftDelim:        "{{",

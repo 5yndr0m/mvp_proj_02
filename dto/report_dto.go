@@ -63,14 +63,14 @@ type ClassPerformanceResponse struct {
 // ── Lecturer Summary Report ────────────────────────────────────────────────────
 
 type LecturerSummaryEntry struct {
-	TeacherID        uuid.UUID `json:"teacher_id"`
-	TeacherName      string    `json:"teacher_name"`
-	AllocatedSubjects int      `json:"allocated_subjects"`
-	TotalAllocated   float64   `json:"total_allocated_hours"`
-	TotalConducted   float64   `json:"total_conducted_hours"`
-	HoursPercent     float64   `json:"hours_percent"`
-	ReportCount      int       `json:"report_count"`
-	AvgEffectiveness float64   `json:"avg_effectiveness"` // avg across all subjects
+	TeacherID         uuid.UUID `json:"teacher_id"`
+	TeacherName       string    `json:"teacher_name"`
+	AllocatedSubjects int       `json:"allocated_subjects"`
+	TotalAllocated    float64   `json:"total_allocated_hours"`
+	TotalConducted    float64   `json:"total_conducted_hours"`
+	HoursPercent      float64   `json:"hours_percent"`
+	ReportCount       int       `json:"report_count"`
+	AvgEffectiveness  float64   `json:"avg_effectiveness"` // avg across all subjects
 }
 
 type LecturerSummaryResponse struct {
@@ -98,30 +98,30 @@ type StudentPaymentEntry struct {
 }
 
 type StudentProgressReport struct {
-	StudentID      uuid.UUID                `json:"student_id"`
-	AdmissionNo    string                   `json:"admission_no"`
-	FullName       string                   `json:"full_name"`
-	Enrollments    []StudentEnrollmentEntry `json:"enrollments"`
-	Results        []LecturerEffectivenessEntry `json:"results"` // reuse effectiveness entry
-	AttendPresent  int                      `json:"attend_present"`
-	AttendAbsent   int                      `json:"attend_absent"`
-	AttendLate     int                      `json:"attend_late"`
-	AttendTotal    int                      `json:"attend_total"`
-	AttendRate     float64                  `json:"attend_rate"`
-	TotalFeesPaid  float64                  `json:"total_fees_paid"`
-	Payments       []StudentPaymentEntry    `json:"payments"`
+	StudentID     uuid.UUID                    `json:"student_id"`
+	AdmissionNo   string                       `json:"admission_no"`
+	FullName      string                       `json:"full_name"`
+	Enrollments   []StudentEnrollmentEntry     `json:"enrollments"`
+	Results       []LecturerEffectivenessEntry `json:"results"` // reuse effectiveness entry
+	AttendPresent int                          `json:"attend_present"`
+	AttendAbsent  int                          `json:"attend_absent"`
+	AttendLate    int                          `json:"attend_late"`
+	AttendTotal   int                          `json:"attend_total"`
+	AttendRate    float64                      `json:"attend_rate"`
+	TotalFeesPaid float64                      `json:"total_fees_paid"`
+	Payments      []StudentPaymentEntry        `json:"payments"`
 }
 
 // ── Institute Summary ──────────────────────────────────────────────────────────
 
 type InstituteSummary struct {
-	ActiveStudents       int64   `json:"active_students"`
-	ActiveTeachers       int64   `json:"active_teachers"`
-	ActiveClasses        int64   `json:"active_classes"`
-	ActiveSemesters      int64   `json:"active_semesters"`
-	SessionsThisMonth    int64   `json:"sessions_this_month"`
-	AttendanceThisMonth  float64 `json:"attendance_rate_this_month"` // % of marked records that are PRESENT/LATE
-	RevenueThisMonth     float64 `json:"revenue_this_month"`
-	PendingConflicts     int64   `json:"pending_conflicts"`
-	GeneratedAt          time.Time `json:"generated_at"`
+	ActiveStudents      int64     `json:"active_students"`
+	ActiveTeachers      int64     `json:"active_teachers"`
+	ActiveClasses       int64     `json:"active_classes"`
+	ActiveSemesters     int64     `json:"active_semesters"`
+	SessionsThisMonth   int64     `json:"sessions_this_month"`
+	AttendanceThisMonth float64   `json:"attendance_rate_this_month"` // % of marked records that are PRESENT/LATE
+	RevenueThisMonth    float64   `json:"revenue_this_month"`
+	PendingConflicts    int64     `json:"pending_conflicts"`
+	GeneratedAt         time.Time `json:"generated_at"`
 }

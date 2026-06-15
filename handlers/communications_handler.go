@@ -4,12 +4,12 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/example/cms-backend/database"
+	"github.com/example/cms-backend/dto"
+	"github.com/example/cms-backend/models"
+	"github.com/example/cms-backend/services"
+	"github.com/example/cms-backend/utils"
 	"github.com/gofiber/fiber/v3"
-	"github.com/syetalabs/CMS-Backend/database"
-	"github.com/syetalabs/CMS-Backend/dto"
-	"github.com/syetalabs/CMS-Backend/models"
-	"github.com/syetalabs/CMS-Backend/services"
-	"github.com/syetalabs/CMS-Backend/utils"
 )
 
 // GetEmailStats returns aggregate email statistics from the email_logs table
@@ -243,9 +243,9 @@ func UpdateCommunicationPreferences(c fiber.Ctx) error {
 	}
 
 	return c.Status(http.StatusOK).JSON(fiber.Map{
-		"message":                    "Communication preferences updated",
-		"student_id":                 student.ID.String(),
-		"guardian_email_consent":     student.GuardianEmailConsent,
-		"guardian_whatsapp_consent":  student.GuardianWhatsAppConsent,
+		"message":                   "Communication preferences updated",
+		"student_id":                student.ID.String(),
+		"guardian_email_consent":    student.GuardianEmailConsent,
+		"guardian_whatsapp_consent": student.GuardianWhatsAppConsent,
 	})
 }

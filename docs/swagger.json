@@ -5,15 +5,15 @@
     ],
     "swagger": "2.0",
     "info": {
-        "description": "Backend API for International College of Business and Technology Class Management System. Handles students, teachers, classes, schedules, attendance, invoicing and financial reporting.",
-        "title": "International College of Business and Technology CMS API",
+        "description": "Backend API for Example Academy Class Management System. Handles students, teachers, classes, schedules, attendance, invoicing and financial reporting.",
+        "title": "Example Academy CMS API",
         "contact": {
-            "name": "International College of Business and Technology",
-            "email": "admin@nsapa.lk"
+            "name": "Example Academy",
+            "email": "admin@example.com"
         },
         "version": "1.0"
     },
-    "host": "cms-backend-icni.onrender.com",
+    "host": "api.example.com",
     "basePath": "/api",
     "paths": {
         "/admin/register": {

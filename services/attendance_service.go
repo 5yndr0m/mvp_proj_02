@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/example/cms-backend/database"
+	"github.com/example/cms-backend/models"
 	"github.com/google/uuid"
-	"github.com/syetalabs/CMS-Backend/database"
-	"github.com/syetalabs/CMS-Backend/models"
 )
 
 // AttendanceService handles attendance analytics and weekly tracking

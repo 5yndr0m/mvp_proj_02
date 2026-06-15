@@ -1,9 +1,9 @@
 package handlers
 
 import (
+	"github.com/example/cms-backend/services"
+	"github.com/example/cms-backend/utils"
 	"github.com/gofiber/fiber/v3"
-	"github.com/syetalabs/CMS-Backend/services"
-	"github.com/syetalabs/CMS-Backend/utils"
 )
 
 var qrService = services.NewQRService()

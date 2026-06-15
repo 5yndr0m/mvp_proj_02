@@ -20,7 +20,7 @@ type ExpenseRecord struct {
 	Category    string  `gorm:"type:varchar(50);not null" json:"category"` // UTILITIES, MAINTENANCE, SUPPLIES, RENT, OTHER
 	Description string  `gorm:"type:text;not null" json:"description"`     // What was purchased/paid for
 	Amount      float64 `gorm:"type:decimal(10,2);not null;check:chk_er_amount,amount > 0" json:"amount"`
-	Vendor      string  `gorm:"type:varchar(200)" json:"vendor"`           // Who was paid (optional)
+	Vendor      string  `gorm:"type:varchar(200)" json:"vendor"` // Who was paid (optional)
 
 	// Payment timing
 	ExpenseDate time.Time `gorm:"type:date;not null" json:"expense_date"` // When the expense was paid

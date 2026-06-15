@@ -8,11 +8,11 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/example/cms-backend/database"
+	"github.com/example/cms-backend/dto"
+	"github.com/example/cms-backend/models"
 	"github.com/gofiber/fiber/v3"
 	"github.com/google/uuid"
-	"github.com/syetalabs/CMS-Backend/database"
-	"github.com/syetalabs/CMS-Backend/dto"
-	"github.com/syetalabs/CMS-Backend/models"
 )
 
 // GetAttendanceReport produces a per-session attendance breakdown for a date range.
@@ -272,10 +272,10 @@ func GetClassPerformanceReport(c fiber.Ctx) error {
 // GET /api/reports/lecturer-summary?semester_id=
 func GetLecturerSummaryReport(c fiber.Ctx) error {
 	type allocRow struct {
-		TeacherID       uuid.UUID
-		AllocCount      int
-		TotalAllocated  float64
-		SemesterName    string
+		TeacherID      uuid.UUID
+		AllocCount     int
+		TotalAllocated float64
+		SemesterName   string
 	}
 
 	allocQ := database.DB.Model(&models.LecturerSubjectAllocation{}).
@@ -345,8 +345,8 @@ func GetLecturerSummaryReport(c fiber.Ctx) error {
 
 	// Effectiveness (avg percent across all subjects) per teacher via allocations
 	type effRow struct {
-		TeacherID   uuid.UUID
-		AvgEffPct   float64
+		TeacherID uuid.UUID
+		AvgEffPct float64
 	}
 	var effRows []effRow
 	if len(teacherIDs) > 0 {
