@@ -6,13 +6,13 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/example/cms-backend/database"
+	"github.com/example/cms-backend/dto"
+	"github.com/example/cms-backend/models"
+	"github.com/example/cms-backend/services"
+	"github.com/example/cms-backend/utils"
 	"github.com/gofiber/fiber/v3"
 	"github.com/google/uuid"
-	"github.com/syetalabs/CMS-Backend/database"
-	"github.com/syetalabs/CMS-Backend/dto"
-	"github.com/syetalabs/CMS-Backend/models"
-	"github.com/syetalabs/CMS-Backend/services"
-	"github.com/syetalabs/CMS-Backend/utils"
 	"gorm.io/gorm"
 )
 
@@ -344,10 +344,10 @@ func GetRegistrationFormConfig(c fiber.Ctx) error {
 	// Get institute info (you might want to store this in database or config)
 	instituteInfo := dto.InstituteInfo{
 		Name:        utils.AcademyName(),
-		Address:     "123 Music Street, Colombo 03",
-		Phone:       "+94 11 234 5678",
-		Email:       "info@musicacademy.lk",
-		Website:     stringPtr("https://musicacademy.lk"),
+		Address:     "123 Example Street",
+		Phone:       "+1 555 0100",
+		Email:       "info@example.com",
+		Website:     stringPtr("https://example.com"),
 		Description: stringPtr("Premier music education institute"),
 	}
 

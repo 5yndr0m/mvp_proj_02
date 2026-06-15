@@ -12,14 +12,14 @@ import (
 type SessionQRToken struct {
 	ID uuid.UUID `gorm:"type:uuid;default:gen_random_uuid();primaryKey" json:"id"`
 
-	SessionID uuid.UUID `gorm:"type:uuid;not null;index" json:"session_id"`
-	Token     string    `gorm:"type:varchar(64);not null;uniqueIndex" json:"token"`
-	ExpiresAt time.Time `gorm:"type:timestamptz;not null" json:"expires_at"`
+	SessionID uuid.UUID  `gorm:"type:uuid;not null;index" json:"session_id"`
+	Token     string     `gorm:"type:varchar(64);not null;uniqueIndex" json:"token"`
+	ExpiresAt time.Time  `gorm:"type:timestamptz;not null" json:"expires_at"`
 	RevokedAt *time.Time `gorm:"type:timestamptz" json:"revoked_at,omitempty"`
 
 	CreatedBy uuid.UUID `gorm:"type:uuid;not null" json:"created_by"`
 	CreatedAt time.Time `json:"created_at"`
 
-	Session      *ClassSession `gorm:"foreignKey:SessionID" json:"session,omitempty"`
-	CreatedByUser *User        `gorm:"foreignKey:CreatedBy" json:"created_by_user,omitempty"`
+	Session       *ClassSession `gorm:"foreignKey:SessionID" json:"session,omitempty"`
+	CreatedByUser *User         `gorm:"foreignKey:CreatedBy" json:"created_by_user,omitempty"`
 }

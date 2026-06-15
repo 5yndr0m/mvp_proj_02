@@ -1,4 +1,4 @@
-module github.com/syetalabs/CMS-Backend
+module github.com/example/cms-backend
 
 go 1.25.0
 

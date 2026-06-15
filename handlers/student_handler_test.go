@@ -7,11 +7,11 @@ import (
 	"net/http/httptest"
 	"testing"
 
+	"github.com/example/cms-backend/database"
+	"github.com/example/cms-backend/dto"
+	"github.com/example/cms-backend/models"
 	"github.com/gofiber/fiber/v3"
 	"github.com/google/uuid"
-	"github.com/syetalabs/CMS-Backend/database"
-	"github.com/syetalabs/CMS-Backend/dto"
-	"github.com/syetalabs/CMS-Backend/models"
 )
 
 func setupStudentApp(userID string) *fiber.App {

@@ -4,10 +4,10 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/example/cms-backend/database"
+	"github.com/example/cms-backend/dto"
 	"github.com/gofiber/fiber/v3"
 	"github.com/google/uuid"
-	"github.com/syetalabs/CMS-Backend/database"
-	"github.com/syetalabs/CMS-Backend/dto"
 )
 
 // GetMonthlyOverview returns an aggregated financial snapshot for a given month.

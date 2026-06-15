@@ -3,11 +3,11 @@ package handlers
 import (
 	"math"
 
+	"github.com/example/cms-backend/database"
+	"github.com/example/cms-backend/dto"
+	"github.com/example/cms-backend/models"
 	"github.com/gofiber/fiber/v3"
 	"github.com/google/uuid"
-	"github.com/syetalabs/CMS-Backend/database"
-	"github.com/syetalabs/CMS-Backend/dto"
-	"github.com/syetalabs/CMS-Backend/models"
 )
 
 // GetLecturerProfile returns an enriched lecturer profile:
@@ -57,10 +57,10 @@ func GetLecturerProfile(c fiber.Ctx) error {
 	}
 
 	return c.JSON(fiber.Map{
-		"teacher":           teacher,
-		"allocations":       allocationResponses,
-		"open_curriculum":   openCurriculum,
-		"recent_reports":    reportResponses,
+		"teacher":         teacher,
+		"allocations":     allocationResponses,
+		"open_curriculum": openCurriculum,
+		"recent_reports":  reportResponses,
 	})
 }
 
@@ -372,4 +372,3 @@ func buildDailyReportResponse(r models.LectureDailyReport) dto.DailyReportRespon
 	}
 	return resp
 }
-

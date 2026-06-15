@@ -14,11 +14,11 @@ type StudentResult struct {
 	SubjectID  uuid.UUID `gorm:"type:uuid;not null" json:"subject_id"`
 	SemesterID uuid.UUID `gorm:"type:uuid;not null" json:"semester_id"`
 
-	ExamType string  `gorm:"type:varchar(20);not null" json:"exam_type"` // MIDTERM | FINAL | QUIZ | ASSIGNMENT
-	Score    float64 `gorm:"type:numeric(6,2);not null" json:"score"`
-	MaxScore float64 `gorm:"type:numeric(6,2);not null;default:100" json:"max_score"`
+	ExamType string    `gorm:"type:varchar(20);not null" json:"exam_type"` // MIDTERM | FINAL | QUIZ | ASSIGNMENT
+	Score    float64   `gorm:"type:numeric(6,2);not null" json:"score"`
+	MaxScore float64   `gorm:"type:numeric(6,2);not null;default:100" json:"max_score"`
 	Date     time.Time `gorm:"type:date;not null" json:"date"`
-	Notes    *string `gorm:"type:text" json:"notes,omitempty"`
+	Notes    *string   `gorm:"type:text" json:"notes,omitempty"`
 
 	CreatedBy uuid.UUID      `gorm:"type:uuid;not null" json:"created_by"`
 	CreatedAt time.Time      `json:"created_at"`

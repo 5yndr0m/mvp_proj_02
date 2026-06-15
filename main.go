@@ -8,26 +8,26 @@ import (
 	"syscall"
 	"time"
 
+	_ "github.com/example/cms-backend/docs"
 	"github.com/gofiber/fiber/v3"
 	"github.com/gofiber/fiber/v3/middleware/cors"
 	"github.com/gofiber/fiber/v3/middleware/limiter"
 	"github.com/gofiber/fiber/v3/middleware/logger"
 	recoverer "github.com/gofiber/fiber/v3/middleware/recover"
 	"github.com/joho/godotenv"
-	_ "github.com/syetalabs/CMS-Backend/docs"
 
-	"github.com/syetalabs/CMS-Backend/database"
-	"github.com/syetalabs/CMS-Backend/routes"
-	"github.com/syetalabs/CMS-Backend/scheduler"
-	"github.com/syetalabs/CMS-Backend/utils"
+	"github.com/example/cms-backend/database"
+	"github.com/example/cms-backend/routes"
+	"github.com/example/cms-backend/scheduler"
+	"github.com/example/cms-backend/utils"
 )
 
-// @title           International College of Business and Technology CMS API
+// @title           Example Academy CMS API
 // @version         1.0
-// @description     Backend API for International College of Business and Technology Class Management System. Handles students, teachers, classes, schedules, attendance, invoicing and financial reporting.
-// @contact.name    International College of Business and Technology
-// @contact.email   admin@nsapa.lk
-// @host            cms-backend-icni.onrender.com
+// @description     Backend API for Example Academy Class Management System. Handles students, teachers, classes, schedules, attendance, invoicing and financial reporting.
+// @contact.name    Example Academy
+// @contact.email   admin@example.com
+// @host            api.example.com
 // @BasePath        /api
 // @schemes         http https
 
@@ -119,7 +119,7 @@ func main() {
 		html := `<!DOCTYPE html>
 <html>
 <head>
-    <title>International College of Business and Technology CMS API</title>
+    <title>Example Academy CMS API</title>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css">

@@ -842,15 +842,15 @@ definitions:
       week_start_date:
         type: string
     type: object
-host: cms-backend-icni.onrender.com
+host: api.example.com
 info:
   contact:
-    email: admin@nsapa.lk
-    name: International College of Business and Technology
-  description: Backend API for International College of Business and Technology Class
+    email: admin@example.com
+    name: Example Academy
+  description: Backend API for Example Academy Class
     Management System. Handles students, teachers, classes, schedules, attendance,
     invoicing and financial reporting.
-  title: International College of Business and Technology CMS API
+  title: Example Academy CMS API
   version: "1.0"
 paths:
   /admin/register:

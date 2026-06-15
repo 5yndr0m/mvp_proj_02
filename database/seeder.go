@@ -4,8 +4,8 @@ import (
 	"log"
 	"os"
 
-	"github.com/syetalabs/CMS-Backend/models"
-	"github.com/syetalabs/CMS-Backend/utils"
+	"github.com/example/cms-backend/models"
+	"github.com/example/cms-backend/utils"
 )
 
 func SeedAdmin() {
@@ -30,7 +30,7 @@ func SeedAdmin() {
 			PasswordHash:         hashedPassword,
 			Role:                 models.RoleAdmin,
 			Name:                 "System Administrator",
-			Email:                "admin@nsapa.lk",
+			Email:                "admin@example.com",
 			ContactNumber:        "0000000000",
 			CommissionPercentage: 0,
 			Status:               models.UserStatusActive,

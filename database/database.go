@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/syetalabs/CMS-Backend/models"
+	"github.com/example/cms-backend/models"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"

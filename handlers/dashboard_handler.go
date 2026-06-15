@@ -3,9 +3,9 @@ package handlers
 import (
 	"time"
 
+	"github.com/example/cms-backend/database"
+	"github.com/example/cms-backend/models"
 	"github.com/gofiber/fiber/v3"
-	"github.com/syetalabs/CMS-Backend/database"
-	"github.com/syetalabs/CMS-Backend/models"
 )
 
 // GetDashboard godoc

@@ -7,14 +7,14 @@ import (
 )
 
 type ConflictResponse struct {
-	ID          uuid.UUID  `json:"id"`
-	Type        string     `json:"type"`
-	Severity    string     `json:"severity"`
-	Status      string     `json:"status"`
-	Description string     `json:"description"`
+	ID          uuid.UUID `json:"id"`
+	Type        string    `json:"type"`
+	Severity    string    `json:"severity"`
+	Status      string    `json:"status"`
+	Description string    `json:"description"`
 
-	SessionAID    uuid.UUID  `json:"session_a_id"`
-	SessionBID    *uuid.UUID `json:"session_b_id,omitempty"`
+	SessionAID uuid.UUID  `json:"session_a_id"`
+	SessionBID *uuid.UUID `json:"session_b_id,omitempty"`
 
 	// Populated session summaries
 	SessionAClass string `json:"session_a_class,omitempty"`

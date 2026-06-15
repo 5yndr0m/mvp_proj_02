@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/example/cms-backend/utils"
 	"github.com/resend/resend-go/v3"
-	"github.com/syetalabs/CMS-Backend/utils"
 )
 
 type EmailService struct {
@@ -40,7 +40,7 @@ func NewEmailService() *EmailService {
 	client := resend.NewClient(apiKey)
 
 	return &EmailService{
-		client:   client,
+		client:      client,
 		fromName:    getEnvOrDefault("SMTP_FROM_NAME", utils.AcademyName()),
 		academyName: utils.AcademyName(),
 	}
@@ -55,7 +55,7 @@ func getEnvOrDefault(key, defaultValue string) string {
 
 // withAcademyName replaces hardcoded academy name placeholders with the configured name.
 func (e *EmailService) withAcademyName(s string) string {
-	return strings.ReplaceAll(s, "International College of Business and Technology", e.academyName)
+	return strings.ReplaceAll(s, "Example Academy", e.academyName)
 }
 
 // SendEmail sends an email with optional attachments using Resend v3
@@ -121,7 +121,7 @@ func (e *EmailService) SendPaymentReceipt(guardianEmail, studentName string, amo
 		<hr style="margin: 30px 0; border: none; border-top: 1px solid #ddd;">
 
 		<p style="font-size: 12px; color: #666;">
-			<strong>International College of Business and Technology</strong><br>
+			<strong>Example Academy</strong><br>
 			This is an automated message. Please do not reply to this email.
 		</p>
 	</div>
@@ -177,7 +177,7 @@ func (e *EmailService) SendClassCancellation(guardianEmail, studentName, classNa
 		<hr style="margin: 30px 0; border: none; border-top: 1px solid #ddd;">
 
 		<p style="font-size: 12px; color: #666;">
-			<strong>International College of Business and Technology</strong><br>
+			<strong>Example Academy</strong><br>
 			This is an automated message. Please do not reply to this email.
 		</p>
 	</div>
@@ -277,7 +277,7 @@ func (e *EmailService) SendMonthlyPaymentSummary(guardianEmail, studentName, mon
 		<hr style="margin: 30px 0; border: none; border-top: 1px solid #ddd;">
 
 		<p style="font-size: 12px; color: #666;">
-			<strong>International College of Business and Technology</strong><br>
+			<strong>Example Academy</strong><br>
 			This is an automated message. Please do not reply to this email.
 		</p>
 	</div>
@@ -328,7 +328,7 @@ func (e *EmailService) TestEmailConnection() error {
 <body>
 	<div class="container">
 		<div class="header">
-			<h1>International College of Business and Technology</h1>
+			<h1>Example Academy</h1>
 			<p>Email Service Test - Resend v3</p>
 		</div>
 		<div class="content">
@@ -364,7 +364,7 @@ func (e *EmailService) TestEmailConnection() error {
 			</ul>
 		</div>
 		<div class="footer">
-			<p>Powered by Resend v3 | International College of Business and Technology<br>
+			<p>Powered by Resend v3 | Example Academy<br>
 			This is an automated test message.</p>
 		</div>
 	</div>
@@ -372,7 +372,7 @@ func (e *EmailService) TestEmailConnection() error {
 </html>`
 	body = e.withAcademyName(body)
 	req := EmailRequest{
-		To:      []string{"sdilanjana18@gmail.com"},
+		To:      []string{"test-recipient@example.com"},
 		Subject: "Email Service Test - CMS Academy (Resend v3)",
 		Body:    body,
 		IsHTML:  true,
@@ -456,7 +456,7 @@ func (e *EmailService) SendEnhancedPaymentReceipt(guardianEmail, studentName, cl
 		</div>
 
 		<div class="footer">
-			<h3>International College of Business and Technology</h3>
+			<h3>Example Academy</h3>
 			<p>Empowering professionals since inception</p>
 			<p>Thank you for being part of the ICBT family!</p>
 			<p style="margin-top: 20px; font-size: 12px;">
@@ -508,7 +508,7 @@ func (e *EmailService) SendWelcomeEmail(guardianEmail, studentName, className st
 <html>
 <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
 	<div style="max-width: 600px; margin: 0 auto; padding: 20px;">
-		<h2 style="color: #2c3e50;">Welcome to International College of Business and Technology!</h2>
+		<h2 style="color: #2c3e50;">Welcome to Example Academy!</h2>
 
 		<p>Dear Guardian,</p>
 
@@ -527,7 +527,7 @@ func (e *EmailService) SendWelcomeEmail(guardianEmail, studentName, className st
 		<hr style="margin: 30px 0; border: none; border-top: 1px solid #ddd;">
 
 		<p style="font-size: 12px; color: #666;">
-			<strong>International College of Business and Technology</strong><br>
+			<strong>Example Academy</strong><br>
 			This is an automated message. Please do not reply to this email.
 		</p>
 	</div>

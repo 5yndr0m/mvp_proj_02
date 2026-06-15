@@ -4,12 +4,12 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/example/cms-backend/database"
+	"github.com/example/cms-backend/dto"
+	"github.com/example/cms-backend/models"
+	"github.com/example/cms-backend/utils"
 	"github.com/gofiber/fiber/v3"
 	"github.com/google/uuid"
-	"github.com/syetalabs/CMS-Backend/database"
-	"github.com/syetalabs/CMS-Backend/dto"
-	"github.com/syetalabs/CMS-Backend/models"
-	"github.com/syetalabs/CMS-Backend/utils"
 )
 
 // CreateClassroom godoc

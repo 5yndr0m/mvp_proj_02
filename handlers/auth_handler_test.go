@@ -6,12 +6,12 @@ import (
 	"net/http/httptest"
 	"testing"
 
+	"github.com/example/cms-backend/database"
+	"github.com/example/cms-backend/dto"
+	"github.com/example/cms-backend/middleware"
+	"github.com/example/cms-backend/models"
+	"github.com/example/cms-backend/utils"
 	"github.com/gofiber/fiber/v3"
-	"github.com/syetalabs/CMS-Backend/database"
-	"github.com/syetalabs/CMS-Backend/dto"
-	"github.com/syetalabs/CMS-Backend/middleware"
-	"github.com/syetalabs/CMS-Backend/models"
-	"github.com/syetalabs/CMS-Backend/utils"
 )
 
 func setupAuthApp() *fiber.App {

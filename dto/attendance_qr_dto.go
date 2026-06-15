@@ -12,12 +12,12 @@ import (
 //   - SESSION_QR   — student scanned projector QR (token required)
 //   - STUDENT_QR   — staff scanned student's personal QR (admission_no required)
 type ScanAttendanceRequest struct {
-	AdmissionNo string     `json:"admission_no"` // required for CLASSROOM_QR and SESSION_QR
-	SessionID   uuid.UUID  `json:"session_id"`   // required for all methods
-	QRToken     string     `json:"qr_token"`     // required for SESSION_QR
-	Latitude    *float64   `json:"latitude"`
-	Longitude   *float64   `json:"longitude"`
-	Accuracy    *float64   `json:"accuracy"`
+	AdmissionNo string    `json:"admission_no"` // required for CLASSROOM_QR and SESSION_QR
+	SessionID   uuid.UUID `json:"session_id"`   // required for all methods
+	QRToken     string    `json:"qr_token"`     // required for SESSION_QR
+	Latitude    *float64  `json:"latitude"`
+	Longitude   *float64  `json:"longitude"`
+	Accuracy    *float64  `json:"accuracy"`
 }
 
 // ScanAttendanceResponse is returned after a successful scan.

@@ -1,8 +1,8 @@
 package dto
 
 import (
+	"github.com/example/cms-backend/models"
 	"github.com/google/uuid"
-	"github.com/syetalabs/CMS-Backend/models"
 )
 
 type DraftStudentSubmissionRequest struct {
